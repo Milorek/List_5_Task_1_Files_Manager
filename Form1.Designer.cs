@@ -33,17 +33,34 @@ partial class Form1
         panel2 = new System.Windows.Forms.Panel();
         tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
         panel3 = new System.Windows.Forms.Panel();
-        panel4 = new System.Windows.Forms.Panel();
-        panel5 = new System.Windows.Forms.Panel();
-        tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
+        listView1 = new System.Windows.Forms.ListView();
+        ElementName = new System.Windows.Forms.ColumnHeader();
+        FileType = new System.Windows.Forms.ColumnHeader();
+        Size = new System.Windows.Forms.ColumnHeader();
+        CreatedTime = new System.Windows.Forms.ColumnHeader();
+        Attributes = new System.Windows.Forms.ColumnHeader();
         panel6 = new System.Windows.Forms.Panel();
-        panel7 = new System.Windows.Forms.Panel();
+        panel5 = new System.Windows.Forms.Panel();
+        panel4 = new System.Windows.Forms.Panel();
+        listView2 = new System.Windows.Forms.ListView();
+        columnHeader6 = new System.Windows.Forms.ColumnHeader();
+        columnHeader7 = new System.Windows.Forms.ColumnHeader();
+        columnHeader8 = new System.Windows.Forms.ColumnHeader();
+        columnHeader9 = new System.Windows.Forms.ColumnHeader();
+        columnHeader10 = new System.Windows.Forms.ColumnHeader();
         panel8 = new System.Windows.Forms.Panel();
-        tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
+        panel7 = new System.Windows.Forms.Panel();
         panel9 = new System.Windows.Forms.Panel();
+        fileSystemWatcher1 = new System.IO.FileSystemWatcher();
+        columnHeader1 = new System.Windows.Forms.ColumnHeader();
+        columnHeader2 = new System.Windows.Forms.ColumnHeader();
+        columnHeader3 = new System.Windows.Forms.ColumnHeader();
+        columnHeader4 = new System.Windows.Forms.ColumnHeader();
+        columnHeader5 = new System.Windows.Forms.ColumnHeader();
         tableLayoutPanel1.SuspendLayout();
         panel3.SuspendLayout();
         panel4.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)fileSystemWatcher1).BeginInit();
         SuspendLayout();
         // 
         // panel1
@@ -54,7 +71,6 @@ partial class Form1
         panel1.Name = "panel1";
         panel1.Size = new System.Drawing.Size(800, 57);
         panel1.TabIndex = 0;
-        panel1.Visible = false;
         // 
         // panel2
         // 
@@ -64,7 +80,6 @@ partial class Form1
         panel2.Name = "panel2";
         panel2.Size = new System.Drawing.Size(800, 49);
         panel2.TabIndex = 1;
-        panel2.Visible = false;
         // 
         // tableLayoutPanel1
         // 
@@ -87,12 +102,11 @@ partial class Form1
         tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
         tableLayoutPanel1.Size = new System.Drawing.Size(800, 344);
         tableLayoutPanel1.TabIndex = 2;
-        tableLayoutPanel1.Visible = false;
         // 
         // panel3
         // 
+        panel3.Controls.Add(listView1);
         panel3.Controls.Add(panel6);
-        panel3.Controls.Add(tableLayoutPanel2);
         panel3.Controls.Add(panel5);
         panel3.Dock = System.Windows.Forms.DockStyle.Fill;
         panel3.Location = new System.Drawing.Point(1, 1);
@@ -101,41 +115,45 @@ partial class Form1
         panel3.Size = new System.Drawing.Size(358, 342);
         panel3.TabIndex = 0;
         // 
-        // panel4
+        // listView1
         // 
-        panel4.Controls.Add(tableLayoutPanel3);
-        panel4.Controls.Add(panel8);
-        panel4.Controls.Add(panel7);
-        panel4.Dock = System.Windows.Forms.DockStyle.Fill;
-        panel4.Location = new System.Drawing.Point(440, 1);
-        panel4.Margin = new System.Windows.Forms.Padding(0);
-        panel4.Name = "panel4";
-        panel4.Size = new System.Drawing.Size(359, 342);
-        panel4.TabIndex = 1;
+        listView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { ElementName, FileType, Size, CreatedTime, Attributes });
+        listView1.Dock = System.Windows.Forms.DockStyle.Fill;
+        listView1.FullRowSelect = true;
+        listView1.LabelWrap = false;
+        listView1.Location = new System.Drawing.Point(0, 32);
+        listView1.Name = "listView1";
+        listView1.Size = new System.Drawing.Size(358, 283);
+        listView1.TabIndex = 3;
+        listView1.UseCompatibleStateImageBehavior = false;
+        listView1.View = System.Windows.Forms.View.Details;
+        listView1.MouseDoubleClick += ListViewItem_DoubleClick;
         // 
-        // panel5
+        // ElementName
         // 
-        panel5.Dock = System.Windows.Forms.DockStyle.Top;
-        panel5.Location = new System.Drawing.Point(0, 0);
-        panel5.Name = "panel5";
-        panel5.Size = new System.Drawing.Size(358, 32);
-        panel5.TabIndex = 0;
+        ElementName.Name = "ElementName";
+        ElementName.Text = "Nazwa";
         // 
-        // tableLayoutPanel2
+        // FileType
         // 
-        tableLayoutPanel2.ColumnCount = 5;
-        tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-        tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-        tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-        tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-        tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-        tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
-        tableLayoutPanel2.Location = new System.Drawing.Point(0, 32);
-        tableLayoutPanel2.Name = "tableLayoutPanel2";
-        tableLayoutPanel2.RowCount = 1;
-        tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-        tableLayoutPanel2.Size = new System.Drawing.Size(358, 310);
-        tableLayoutPanel2.TabIndex = 1;
+        FileType.Name = "FileType";
+        FileType.Text = "Typ pliku";
+        // 
+        // Size
+        // 
+        Size.Name = "Size";
+        Size.Text = "Rozmiar";
+        // 
+        // CreatedTime
+        // 
+        CreatedTime.Name = "CreatedTime";
+        CreatedTime.Text = "Data utw.";
+        // 
+        // Attributes
+        // 
+        Attributes.Name = "Attributes";
+        Attributes.Text = "Atrybuty";
+        Attributes.Width = 126;
         // 
         // panel6
         // 
@@ -145,13 +163,62 @@ partial class Form1
         panel6.Size = new System.Drawing.Size(358, 27);
         panel6.TabIndex = 2;
         // 
-        // panel7
+        // panel5
         // 
-        panel7.Dock = System.Windows.Forms.DockStyle.Top;
-        panel7.Location = new System.Drawing.Point(0, 0);
-        panel7.Name = "panel7";
-        panel7.Size = new System.Drawing.Size(359, 32);
-        panel7.TabIndex = 1;
+        panel5.Dock = System.Windows.Forms.DockStyle.Top;
+        panel5.Location = new System.Drawing.Point(0, 0);
+        panel5.Name = "panel5";
+        panel5.Size = new System.Drawing.Size(358, 32);
+        panel5.TabIndex = 0;
+        // 
+        // panel4
+        // 
+        panel4.Controls.Add(listView2);
+        panel4.Controls.Add(panel8);
+        panel4.Controls.Add(panel7);
+        panel4.Dock = System.Windows.Forms.DockStyle.Fill;
+        panel4.Location = new System.Drawing.Point(440, 1);
+        panel4.Margin = new System.Windows.Forms.Padding(0);
+        panel4.Name = "panel4";
+        panel4.Size = new System.Drawing.Size(359, 342);
+        panel4.TabIndex = 1;
+        // 
+        // listView2
+        // 
+        listView2.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeader6, columnHeader7, columnHeader8, columnHeader9, columnHeader10 });
+        listView2.Dock = System.Windows.Forms.DockStyle.Fill;
+        listView2.FullRowSelect = true;
+        listView2.Location = new System.Drawing.Point(0, 32);
+        listView2.Name = "listView2";
+        listView2.Size = new System.Drawing.Size(359, 283);
+        listView2.TabIndex = 4;
+        listView2.UseCompatibleStateImageBehavior = false;
+        listView2.View = System.Windows.Forms.View.Details;
+        // 
+        // columnHeader6
+        // 
+        columnHeader6.Name = "columnHeader6";
+        columnHeader6.Text = "Nazwa";
+        // 
+        // columnHeader7
+        // 
+        columnHeader7.Name = "columnHeader7";
+        columnHeader7.Text = "Typ";
+        // 
+        // columnHeader8
+        // 
+        columnHeader8.Name = "columnHeader8";
+        columnHeader8.Text = "Rozmiar";
+        // 
+        // columnHeader9
+        // 
+        columnHeader9.Name = "columnHeader9";
+        columnHeader9.Text = "Data utworzenia";
+        // 
+        // columnHeader10
+        // 
+        columnHeader10.Name = "columnHeader10";
+        columnHeader10.Text = "Atrybuty";
         // 
         // panel8
         // 
@@ -161,21 +228,13 @@ partial class Form1
         panel8.Size = new System.Drawing.Size(359, 27);
         panel8.TabIndex = 3;
         // 
-        // tableLayoutPanel3
+        // panel7
         // 
-        tableLayoutPanel3.ColumnCount = 5;
-        tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-        tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-        tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-        tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-        tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-        tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
-        tableLayoutPanel3.Location = new System.Drawing.Point(0, 32);
-        tableLayoutPanel3.Name = "tableLayoutPanel3";
-        tableLayoutPanel3.RowCount = 1;
-        tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-        tableLayoutPanel3.Size = new System.Drawing.Size(359, 283);
-        tableLayoutPanel3.TabIndex = 4;
+        panel7.Dock = System.Windows.Forms.DockStyle.Top;
+        panel7.Location = new System.Drawing.Point(0, 0);
+        panel7.Name = "panel7";
+        panel7.Size = new System.Drawing.Size(359, 32);
+        panel7.TabIndex = 1;
         // 
         // panel9
         // 
@@ -184,6 +243,31 @@ partial class Form1
         panel9.Name = "panel9";
         panel9.Size = new System.Drawing.Size(73, 336);
         panel9.TabIndex = 2;
+        // 
+        // fileSystemWatcher1
+        // 
+        fileSystemWatcher1.EnableRaisingEvents = true;
+        fileSystemWatcher1.SynchronizingObject = this;
+        // 
+        // columnHeader1
+        // 
+        columnHeader1.Name = "columnHeader1";
+        // 
+        // columnHeader2
+        // 
+        columnHeader2.Name = "columnHeader2";
+        // 
+        // columnHeader3
+        // 
+        columnHeader3.Name = "columnHeader3";
+        // 
+        // columnHeader4
+        // 
+        columnHeader4.Name = "columnHeader4";
+        // 
+        // columnHeader5
+        // 
+        columnHeader5.Name = "columnHeader5";
         // 
         // Form1
         // 
@@ -198,18 +282,43 @@ partial class Form1
         tableLayoutPanel1.ResumeLayout(false);
         panel3.ResumeLayout(false);
         panel4.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)fileSystemWatcher1).EndInit();
         ResumeLayout(false);
     }
+
+    private System.Windows.Forms.ColumnHeader columnHeader6;
+    private System.Windows.Forms.ColumnHeader columnHeader7;
+    private System.Windows.Forms.ColumnHeader columnHeader8;
+    private System.Windows.Forms.ColumnHeader columnHeader9;
+    private System.Windows.Forms.ColumnHeader columnHeader10;
+    private System.Windows.Forms.ListView listView2;
+
+    private System.Windows.Forms.ColumnHeader ElementName;
+
+    private System.Windows.Forms.ColumnHeader CreatedTime;
+
+    private System.Windows.Forms.ColumnHeader columnHeader1;
+    private System.Windows.Forms.ColumnHeader columnHeader2;
+    private System.Windows.Forms.ColumnHeader columnHeader3;
+    private System.Windows.Forms.ColumnHeader columnHeader4;
+    private System.Windows.Forms.ColumnHeader columnHeader5;
+
+    private System.Windows.Forms.ColumnHeader Attributes;
+
+    private System.Windows.Forms.ColumnHeader Size;
+
+    private System.Windows.Forms.ColumnHeader FileType;
+
+    private System.Windows.Forms.ListView listView1;
+
+    private System.IO.FileSystemWatcher fileSystemWatcher1;
 
     private System.Windows.Forms.Panel panel9;
 
     private System.Windows.Forms.Panel panel7;
     private System.Windows.Forms.Panel panel8;
-    private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
 
     private System.Windows.Forms.Panel panel6;
-
-    private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
 
     private System.Windows.Forms.Panel panel5;
 
