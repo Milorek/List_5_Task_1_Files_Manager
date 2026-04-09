@@ -156,6 +156,16 @@ public partial class Form1 : Form
             bool isMoveOperation = (e.KeyCode == Keys.F6);
             TransferSelectedItems(activeListView, targetListView, isMoveOperation);
         }
+        else if (e.KeyCode == Keys.F7)
+        {
+            e.SuppressKeyPress = true;
+            CreateNewFolder(activeListView);
+        }
+        else if (e.KeyCode == Keys.F8)
+        {
+            e.SuppressKeyPress = true;
+            DeleteSelectedItem(activeListView);
+        }
         
     }
     
@@ -344,5 +354,93 @@ public partial class Form1 : Form
                 MessageBoxIcon.Error);
         }
     }
+
+    private void DeleteSelectedItem(ListView activeListViwe)
+    {
+        if (activeListViwe.SelectedItems.Count > 0 && activeListViwe.SelectedItems[0].Text != "..")
+        {
+            string selectedName = activeListViwe.SelectedItems[0].Text;
+            string currentPath = activeListViwe.Tag.ToString();
+            string fullPath = Path.Combine(currentPath, selectedName);
+            
+            DialogResult dialogResult = MessageBox.Show(
+                $"Czy na pewno chcesz trwale usunąć '{selectedName}'?\nTej operacji nie można cofąć!",
+                "Potwierdzenie usunięcia", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if (dialogResult == DialogResult.Yes)
+            {
+                try
+                {
+                    if (File.Exists(fullPath))
+                    {
+                        File.Delete(fullPath);
+                    }
+                    else if (Directory.Exists(fullPath))
+                    {
+                        Directory.Delete(fullPath, true);
+                    }
+                    
+                    LoadFilesAndFolders(currentPath, activeListViwe);
+
+                    ListView otherListView = (activeListViwe == listView1) ? listView2 : listView1;
+                    if (otherListView.Tag != null && otherListView.Tag.ToString() == currentPath)
+                    {
+                        LoadFilesAndFolders(currentPath, otherListView);
+                    }
+                }
+                catch (Exception e)
+                {
+                    MessageBox.Show($"Błąd podczas usuwania: {e.Message}", "Błąd", MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            
+        }
+    }
+
+    private void CreateNewFolder(ListView activeListView)
+    {
+        if(activeListView.Tag == null) return;
+        
+        string currentPath = activeListView.Tag.ToString();
+        string baseNeme = "Nowy folder";
+        string newFolderName = baseNeme;
+        string fullPath = Path.Combine(currentPath, newFolderName);
+        
+        int counter = 1;
+        while (Directory.Exists(fullPath) || File.Exists(fullPath))
+        {
+            newFolderName = $"{baseNeme} ({counter})";
+            fullPath = Path.Combine(currentPath, newFolderName);
+            counter++;
+        }
+
+        try
+        {
+            Directory.CreateDirectory(fullPath);
+            LoadFilesAndFolders(currentPath, activeListView);
+            
+            ListViewItem newItem = activeListView.FindItemWithText(newFolderName);
+            if (newItem != null)
+            {
+                activeListView.SelectedItems.Clear();
+                newItem.Selected = true;
+                newItem.EnsureVisible();
+                newItem.BeginEdit();
+            }
+            
+            ListView otherListView = (activeListView == listView1) ? listView2 : listView1;
+            if (otherListView.Tag != null && otherListView.Tag.ToString() == currentPath)
+            {
+                LoadFilesAndFolders(currentPath, otherListView);
+            }
+            
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show($"Błąd podczas tworzenia folderu: {e.Message}", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+    
     
 }
