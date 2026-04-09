@@ -41,6 +41,7 @@ partial class Form1
         Attributes = new System.Windows.Forms.ColumnHeader();
         panel6 = new System.Windows.Forms.Panel();
         panel5 = new System.Windows.Forms.Panel();
+        comboBox1 = new System.Windows.Forms.ComboBox();
         panel4 = new System.Windows.Forms.Panel();
         listView2 = new System.Windows.Forms.ListView();
         columnHeader6 = new System.Windows.Forms.ColumnHeader();
@@ -50,6 +51,7 @@ partial class Form1
         columnHeader10 = new System.Windows.Forms.ColumnHeader();
         panel8 = new System.Windows.Forms.Panel();
         panel7 = new System.Windows.Forms.Panel();
+        comboBox2 = new System.Windows.Forms.ComboBox();
         panel9 = new System.Windows.Forms.Panel();
         fileSystemWatcher1 = new System.IO.FileSystemWatcher();
         columnHeader1 = new System.Windows.Forms.ColumnHeader();
@@ -59,7 +61,9 @@ partial class Form1
         columnHeader5 = new System.Windows.Forms.ColumnHeader();
         tableLayoutPanel1.SuspendLayout();
         panel3.SuspendLayout();
+        panel5.SuspendLayout();
         panel4.SuspendLayout();
+        panel7.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)fileSystemWatcher1).BeginInit();
         SuspendLayout();
         // 
@@ -120,6 +124,7 @@ partial class Form1
         listView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { ElementName, FileType, Size, CreatedTime, Attributes });
         listView1.Dock = System.Windows.Forms.DockStyle.Fill;
         listView1.FullRowSelect = true;
+        listView1.LabelEdit = true;
         listView1.LabelWrap = false;
         listView1.Location = new System.Drawing.Point(0, 32);
         listView1.Name = "listView1";
@@ -165,11 +170,20 @@ partial class Form1
         // 
         // panel5
         // 
+        panel5.Controls.Add(comboBox1);
         panel5.Dock = System.Windows.Forms.DockStyle.Top;
         panel5.Location = new System.Drawing.Point(0, 0);
         panel5.Name = "panel5";
         panel5.Size = new System.Drawing.Size(358, 32);
         panel5.TabIndex = 0;
+        // 
+        // comboBox1
+        // 
+        comboBox1.FormattingEnabled = true;
+        comboBox1.Location = new System.Drawing.Point(0, 0);
+        comboBox1.Name = "comboBox1";
+        comboBox1.Size = new System.Drawing.Size(48, 23);
+        comboBox1.TabIndex = 0;
         // 
         // panel4
         // 
@@ -188,6 +202,7 @@ partial class Form1
         listView2.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeader6, columnHeader7, columnHeader8, columnHeader9, columnHeader10 });
         listView2.Dock = System.Windows.Forms.DockStyle.Fill;
         listView2.FullRowSelect = true;
+        listView2.LabelEdit = true;
         listView2.Location = new System.Drawing.Point(0, 32);
         listView2.Name = "listView2";
         listView2.Size = new System.Drawing.Size(359, 283);
@@ -230,11 +245,20 @@ partial class Form1
         // 
         // panel7
         // 
+        panel7.Controls.Add(comboBox2);
         panel7.Dock = System.Windows.Forms.DockStyle.Top;
         panel7.Location = new System.Drawing.Point(0, 0);
         panel7.Name = "panel7";
         panel7.Size = new System.Drawing.Size(359, 32);
         panel7.TabIndex = 1;
+        // 
+        // comboBox2
+        // 
+        comboBox2.FormattingEnabled = true;
+        comboBox2.Location = new System.Drawing.Point(0, 0);
+        comboBox2.Name = "comboBox2";
+        comboBox2.Size = new System.Drawing.Size(48, 23);
+        comboBox2.TabIndex = 1;
         // 
         // panel9
         // 
@@ -281,10 +305,15 @@ partial class Form1
         Location = new System.Drawing.Point(15, 15);
         tableLayoutPanel1.ResumeLayout(false);
         panel3.ResumeLayout(false);
+        panel5.ResumeLayout(false);
         panel4.ResumeLayout(false);
+        panel7.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)fileSystemWatcher1).EndInit();
         ResumeLayout(false);
     }
+
+    private System.Windows.Forms.ComboBox comboBox1;
+    private System.Windows.Forms.ComboBox comboBox2;
 
     private System.Windows.Forms.ColumnHeader columnHeader6;
     private System.Windows.Forms.ColumnHeader columnHeader7;

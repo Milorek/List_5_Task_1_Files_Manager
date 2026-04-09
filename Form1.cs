@@ -7,12 +7,21 @@ public partial class Form1 : Form
     public Form1()
     {
         InitializeComponent();
-        LoadFilesAndFolders(@"C:\", listView1);
-        LoadFilesAndFolders(@"C:\", listView2);
+        comboBox1.SelectedIndexChanged += new EventHandler(ComboBox_SelectedIndexChanged);
+        comboBox2.SelectedIndexChanged += new EventHandler(ComboBox_SelectedIndexChanged);
+        LoadDrives(comboBox1);
+        LoadDrives(comboBox2);
+        
+        
         SetUpListView(listView1);
         SetUpListView(listView2);
+        
         listView1.DoubleClick += new EventHandler(ListViewItem_DoubleClick);
         listView2.DoubleClick += new EventHandler(ListViewItem_DoubleClick);
+        listView1.KeyDown += new KeyEventHandler(ListView_KeyDown);
+        listView2.KeyDown += new KeyEventHandler(ListView_KeyDown);
+        listView1.AfterLabelEdit += new LabelEditEventHandler(RenameElement);
+        listView2.AfterLabelEdit += new LabelEditEventHandler(RenameElement);
 
     }
 
@@ -121,6 +130,36 @@ public partial class Form1 : Form
         listView.Columns[0].Width = Math.Max(0,  remainingWidth);
     }
 
+    private void ListView_KeyDown(object sender, KeyEventArgs e)
+    {
+        ListView activeListView = sender as ListView;
+        
+        if (e.KeyCode == Keys.Enter)
+        {
+            e.SuppressKeyPress = true;
+            ListViewItem_DoubleClick(sender, EventArgs.Empty);
+        }
+        else if (e.KeyCode == Keys.F2)
+        {
+            e.SuppressKeyPress = true;
+            if (activeListView.SelectedItems.Count > 0 && activeListView.SelectedItems[0].Text != "[..]")
+            {
+                activeListView.SelectedItems[0].BeginEdit();
+            }
+        }
+        else if (e.KeyCode == Keys.F5 || e.KeyCode == Keys.F6)
+        {
+            e.SuppressKeyPress = true;
+
+            ListView targetListView = (activeListView == listView1) ? listView2 : listView1;
+
+            bool isMoveOperation = (e.KeyCode == Keys.F6);
+            TransferSelectedItems(activeListView, targetListView, isMoveOperation);
+        }
+        
+    }
+    
+    
     private void ListViewItem_DoubleClick(object sender, EventArgs e)
     {
         
@@ -166,4 +205,144 @@ public partial class Form1 : Form
         }
 
     }
+
+    
+    private void TransferSelectedItems(ListView sourceView, ListView targetView, bool isMove)
+    {
+        if (sourceView.SelectedItems.Count > 0 && sourceView.SelectedItems[0].Text != "[..]")
+        {
+            string selectedName = sourceView.SelectedItems[0].Text;
+            
+            string sourcePath = sourceView.Tag.ToString();
+            string targetPath = targetView.Tag.ToString();
+            
+            string fullSourceFilePath = Path.Combine(sourcePath, selectedName);
+            string fullTargetFilePath = Path.Combine(targetPath, selectedName);
+
+            if (File.Exists(fullSourceFilePath))
+            {
+                try
+                {
+                    if (File.Exists(fullTargetFilePath))
+                    {
+                        DialogResult dialogResult = MessageBox.Show($"Plik {selectedName} już istnieje w miejscu docelowym. Czy chcesz go nadpisać?",
+                                "Potwierdzenie", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+                        if (dialogResult == DialogResult.No)
+                        {
+                            return;
+                        }
+                        if (isMove) File.Delete(fullTargetFilePath);
+                    }
+                    
+                    if(isMove)
+                    {
+                        File.Move(fullSourceFilePath, fullTargetFilePath);
+                        LoadFilesAndFolders(sourcePath, sourceView);
+                        
+                    }
+                    else
+                    {
+                        File.Copy(fullSourceFilePath, fullTargetFilePath, true);
+                    }
+                    
+                    
+                    
+                    LoadFilesAndFolders(targetPath, targetView);
+                    string actionMove = isMove ? "przniesiony" : "skopiowany";
+                    MessageBox.Show($"Plik {actionMove} pomyślnie!", "Sukces", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception e)
+                {
+                    string actionError = isMove ? "przenoszenia" : "kopiowania";
+                    MessageBox.Show($"Błąd podczas {actionError}: {e.Message}", "Błąd",  MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                
+            }
+            
+        }
+        
+    }
+
+    private void LoadDrives(ComboBox targetComboBox)
+    {
+       targetComboBox.Items.Clear();
+       DriveInfo[] allDrives = DriveInfo.GetDrives();
+
+       foreach (DriveInfo drive in allDrives)
+       {
+           if (drive.IsReady)
+           {
+               targetComboBox.Items.Add(drive.Name);
+           }
+       }
+
+       targetComboBox.SelectedIndex = 0;
+    }
+
+    private void ComboBox_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        ComboBox activeComboBox = sender as ComboBox;
+
+        if (activeComboBox != null && activeComboBox.SelectedItem != null)
+        {
+            string selectedDrive = activeComboBox.SelectedItem.ToString();
+
+            ListView targetListView = (activeComboBox == comboBox1) ? listView1 : listView2;
+            
+            LoadFilesAndFolders(selectedDrive, targetListView);
+        }
+    }
+
+
+    private void RenameElement(object sender, LabelEditEventArgs e)
+    {
+        if(e.Label == null) return;
+        ListView listView = sender as ListView;
+        
+        string currentPath = listView.Tag.ToString();
+
+        string oldName = listView.Items[e.Item].Text;
+        string newName = e.Label;
+
+        if (string.IsNullOrWhiteSpace(newName) || newName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+        {
+            e.CancelEdit = true;
+            MessageBox.Show("Nieprawidłowa nazwa.", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return;
+        }
+        string oldFullPath = Path.Combine(currentPath, oldName);
+        string newFullPath = Path.Combine(currentPath, newName);
+        
+        if(oldFullPath == newFullPath) return;
+
+        try
+        {
+            if (File.Exists(oldFullPath))
+            {
+                File.Move(oldFullPath, newFullPath);
+            }
+            else if (Directory.Exists(oldFullPath))
+            {
+                Directory.Move(oldFullPath, newFullPath);
+            }
+
+            this.BeginInvoke((MethodInvoker)delegate
+            {
+                LoadFilesAndFolders(currentPath, listView);
+                ListView otherListView = (listView == listView1) ? listView2 : listView1;
+                if (otherListView.Tag != null && otherListView.Tag.ToString() == currentPath)
+                {
+                    LoadFilesAndFolders(currentPath, otherListView);
+                }
+            });
+        }
+        catch (Exception exception)
+        {
+            e.CancelEdit = true;
+            MessageBox.Show($"Błąd podczas zmiany nazwy: {exception.Message}", "Błąd", MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+        }
+    }
+    
 }
