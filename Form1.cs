@@ -147,6 +147,11 @@ public partial class Form1 : Form
                 activeListView.SelectedItems[0].BeginEdit();
             }
         }
+        else if (e.KeyCode == Keys.F3)
+        {
+            e.SuppressKeyPress = true;
+            PreviewTextFile(activeListView);
+        }
         else if (e.KeyCode == Keys.F5 || e.KeyCode == Keys.F6)
         {
             e.SuppressKeyPress = true;
@@ -299,8 +304,12 @@ public partial class Form1 : Form
             string selectedDrive = activeComboBox.SelectedItem.ToString();
 
             ListView targetListView = (activeComboBox == comboBox1) ? listView1 : listView2;
+            Label targetLabel = (activeComboBox == comboBox1) ? label1 : label2;
             
             LoadFilesAndFolders(selectedDrive, targetListView);
+            UpdateDiskSpaceLabel(selectedDrive,  targetLabel);
+            
+            
         }
     }
 
@@ -441,6 +450,90 @@ public partial class Form1 : Form
             MessageBox.Show($"Błąd podczas tworzenia folderu: {e.Message}", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
+    
+    private void UpdateDiskSpaceLabel(string driveName, Label targetLabel)
+    {
+        try
+        {
+            DriveInfo drive =  new DriveInfo(driveName);
+
+            if (drive.IsReady)
+            {
+                double freeSpace = drive.AvailableFreeSpace / (1024.0 * 1024 * 1024); 
+                double totalSpaceGB = drive.TotalSize / (1024.0 * 1024 * 1024);
+
+                targetLabel.Text = $"Wolne: {freeSpace:F1} GB z {totalSpaceGB:F1} GB";
+            }
+            else
+            {
+                targetLabel.Text = "Dysk niedostępny";
+            }
+        }
+        catch (Exception e)
+        {
+            targetLabel.Text = "Brak danych o dysku";
+        }
+    }
+
+
+
+    private void PreviewTextFile(ListView activeListView)
+    {
+        string selectedName = activeListView.SelectedItems[0].Text;
+        string currentPath = activeListView.Tag.ToString();
+        string fullPath = Path.Combine(currentPath, selectedName);
+
+        if (File.Exists(fullPath))
+        {
+            string ext = Path.GetExtension(fullPath).ToLower();
+            string[] textExtension = {".txt", ",log", ".ini", ".csv", ".cs", ".md", ".json", ".xml" };
+
+            if (Array.Exists(textExtension, element => element == ext))
+            {
+                try
+                {
+                    string fileContent = File.ReadAllText(fullPath);
+
+                    Form previewForm = new Form();
+                    previewForm.Text = $"Podgląd: {selectedName}";
+                    previewForm.Size = new Size(700, 600);
+                    previewForm.StartPosition = FormStartPosition.CenterParent;
+                    previewForm.Icon = this.Icon;
+                    
+                    TextBox textBox = new TextBox();
+                    textBox.Multiline = true;
+                    textBox.ReadOnly = true;
+                    textBox.ScrollBars = ScrollBars.Both;
+                    textBox.Dock = DockStyle.Fill;
+                    
+                    
+                    textBox.Font = new Font("Consolas", 10);
+                    textBox.Text = fileContent;
+                    
+                    textBox.SelectionStart = 0;
+                    textBox.SelectionLength = 0;
+                    
+                    previewForm.Controls.Add(textBox);
+                    previewForm.Show();
+                }
+                catch (Exception e)
+                {
+                    MessageBox.Show($"Błąd odczytu pliku: {e.Message}", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Nasz podgląd obsługuje tylko pliki tekstowe (np. .txt, .cs, .ini).", 
+                    "Informacja", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+    }
+    
+    
+    
+    
+    
+    
     
     
 }

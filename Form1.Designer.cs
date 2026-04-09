@@ -30,6 +30,10 @@ partial class Form1
     private void InitializeComponent()
     {
         panel1 = new System.Windows.Forms.Panel();
+        label6 = new System.Windows.Forms.Label();
+        label5 = new System.Windows.Forms.Label();
+        label4 = new System.Windows.Forms.Label();
+        label3 = new System.Windows.Forms.Label();
         panel2 = new System.Windows.Forms.Panel();
         tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
         panel3 = new System.Windows.Forms.Panel();
@@ -41,6 +45,7 @@ partial class Form1
         Attributes = new System.Windows.Forms.ColumnHeader();
         panel6 = new System.Windows.Forms.Panel();
         panel5 = new System.Windows.Forms.Panel();
+        label1 = new System.Windows.Forms.Label();
         comboBox1 = new System.Windows.Forms.ComboBox();
         panel4 = new System.Windows.Forms.Panel();
         listView2 = new System.Windows.Forms.ListView();
@@ -51,6 +56,7 @@ partial class Form1
         columnHeader10 = new System.Windows.Forms.ColumnHeader();
         panel8 = new System.Windows.Forms.Panel();
         panel7 = new System.Windows.Forms.Panel();
+        label2 = new System.Windows.Forms.Label();
         comboBox2 = new System.Windows.Forms.ComboBox();
         panel9 = new System.Windows.Forms.Panel();
         fileSystemWatcher1 = new System.IO.FileSystemWatcher();
@@ -59,6 +65,9 @@ partial class Form1
         columnHeader3 = new System.Windows.Forms.ColumnHeader();
         columnHeader4 = new System.Windows.Forms.ColumnHeader();
         columnHeader5 = new System.Windows.Forms.ColumnHeader();
+        label7 = new System.Windows.Forms.Label();
+        label8 = new System.Windows.Forms.Label();
+        panel1.SuspendLayout();
         tableLayoutPanel1.SuspendLayout();
         panel3.SuspendLayout();
         panel5.SuspendLayout();
@@ -70,11 +79,49 @@ partial class Form1
         // panel1
         // 
         panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        panel1.Controls.Add(label8);
+        panel1.Controls.Add(label7);
+        panel1.Controls.Add(label6);
+        panel1.Controls.Add(label5);
+        panel1.Controls.Add(label4);
+        panel1.Controls.Add(label3);
         panel1.Dock = System.Windows.Forms.DockStyle.Top;
         panel1.Location = new System.Drawing.Point(0, 0);
         panel1.Name = "panel1";
         panel1.Size = new System.Drawing.Size(800, 57);
         panel1.TabIndex = 0;
+        // 
+        // label6
+        // 
+        label6.Location = new System.Drawing.Point(308, 8);
+        label6.Name = "label6";
+        label6.Size = new System.Drawing.Size(77, 23);
+        label6.TabIndex = 3;
+        label6.Text = "F6 = Przenieś";
+        // 
+        // label5
+        // 
+        label5.Location = new System.Drawing.Point(232, 8);
+        label5.Name = "label5";
+        label5.Size = new System.Drawing.Size(70, 23);
+        label5.TabIndex = 2;
+        label5.Text = "F5 = Kopiuj";
+        // 
+        // label4
+        // 
+        label4.Location = new System.Drawing.Point(114, 8);
+        label4.Name = "label4";
+        label4.Size = new System.Drawing.Size(112, 23);
+        label4.TabIndex = 1;
+        label4.Text = "F3 = Podgląd pliku";
+        // 
+        // label3
+        // 
+        label3.Location = new System.Drawing.Point(3, 8);
+        label3.Name = "label3";
+        label3.Size = new System.Drawing.Size(105, 23);
+        label3.TabIndex = 0;
+        label3.Text = "F2 = Zmień nazwę";
         // 
         // panel2
         // 
@@ -170,12 +217,22 @@ partial class Form1
         // 
         // panel5
         // 
+        panel5.Controls.Add(label1);
         panel5.Controls.Add(comboBox1);
         panel5.Dock = System.Windows.Forms.DockStyle.Top;
         panel5.Location = new System.Drawing.Point(0, 0);
         panel5.Name = "panel5";
         panel5.Size = new System.Drawing.Size(358, 32);
         panel5.TabIndex = 0;
+        // 
+        // label1
+        // 
+        label1.AutoSize = true;
+        label1.Location = new System.Drawing.Point(54, -1);
+        label1.Name = "label1";
+        label1.Size = new System.Drawing.Size(38, 15);
+        label1.TabIndex = 1;
+        label1.Text = "label1";
         // 
         // comboBox1
         // 
@@ -245,12 +302,22 @@ partial class Form1
         // 
         // panel7
         // 
+        panel7.Controls.Add(label2);
         panel7.Controls.Add(comboBox2);
         panel7.Dock = System.Windows.Forms.DockStyle.Top;
         panel7.Location = new System.Drawing.Point(0, 0);
         panel7.Name = "panel7";
         panel7.Size = new System.Drawing.Size(359, 32);
         panel7.TabIndex = 1;
+        // 
+        // label2
+        // 
+        label2.AutoSize = true;
+        label2.Location = new System.Drawing.Point(54, -1);
+        label2.Name = "label2";
+        label2.Size = new System.Drawing.Size(38, 15);
+        label2.TabIndex = 2;
+        label2.Text = "label2";
         // 
         // comboBox2
         // 
@@ -293,6 +360,22 @@ partial class Form1
         // 
         columnHeader5.Name = "columnHeader5";
         // 
+        // label7
+        // 
+        label7.Location = new System.Drawing.Point(391, 8);
+        label7.Name = "label7";
+        label7.Size = new System.Drawing.Size(106, 23);
+        label7.TabIndex = 4;
+        label7.Text = "F7 = Nowy Folder";
+        // 
+        // label8
+        // 
+        label8.Location = new System.Drawing.Point(493, 8);
+        label8.Name = "label8";
+        label8.Size = new System.Drawing.Size(106, 23);
+        label8.TabIndex = 5;
+        label8.Text = "F8 = Usuń";
+        // 
         // Form1
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -303,14 +386,31 @@ partial class Form1
         Controls.Add(panel2);
         Controls.Add(panel1);
         Location = new System.Drawing.Point(15, 15);
+        panel1.ResumeLayout(false);
         tableLayoutPanel1.ResumeLayout(false);
         panel3.ResumeLayout(false);
         panel5.ResumeLayout(false);
+        panel5.PerformLayout();
         panel4.ResumeLayout(false);
         panel7.ResumeLayout(false);
+        panel7.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)fileSystemWatcher1).EndInit();
         ResumeLayout(false);
     }
+
+    private System.Windows.Forms.Label label7;
+    private System.Windows.Forms.Label label8;
+
+    private System.Windows.Forms.Label label6;
+
+    private System.Windows.Forms.Label label5;
+
+    private System.Windows.Forms.Label label4;
+
+    private System.Windows.Forms.Label label3;
+
+    private System.Windows.Forms.Label label1;
+    private System.Windows.Forms.Label label2;
 
     private System.Windows.Forms.ComboBox comboBox1;
     private System.Windows.Forms.ComboBox comboBox2;
